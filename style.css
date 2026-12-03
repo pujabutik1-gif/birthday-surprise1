@@ -1,0 +1,142 @@
+*{box-sizing:border-box}
+:root{--wine:#9d3444;--rose:#c85b72;--pink:#f5d9d8;--cream:#fff5e8;--gold:#d5b66f;--ink:#4b3027}
+html,body{margin:0;min-height:100%;font-family:"Cormorant Garamond",serif;color:var(--ink);background:#f6e4dc}
+body{min-height:100vh;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 20% 10%,#fff8ef,#f5ded8 65%,#eccbc8)}
+button{font:inherit;cursor:pointer}
+.app-shell{position:relative;width:min(100vw,470px);height:min(900px,100dvh);min-height:620px;overflow:hidden;border:8px solid #302b2c;border-radius:38px;background:linear-gradient(145deg,rgba(255,248,231,.97),rgba(255,235,219,.96)),url("images/floral-background.jpg") center/cover;box-shadow:0 22px 55px #5e393744,inset 0 0 0 2px #fff8;isolation:isolate}
+.app-shell:before,.app-shell:after{content:"🌸  🍃";position:absolute;z-index:4;pointer-events:none;color:#b66a65;opacity:.65;font-size:24px;letter-spacing:8px}
+.app-shell:before{top:9px;left:8px}.app-shell:after{bottom:8px;right:8px;transform:rotate(180deg)}
+.top-ornament{position:absolute;top:15px;left:0;right:0;text-align:center;color:#b74c58;z-index:5}.music-control{position:absolute;right:18px;top:18px;z-index:10}.music-control button{border:0;border-radius:50%;width:42px;height:42px;color:white;background:var(--wine);box-shadow:0 5px 15px #9d344455;font-size:21px}
+.page{position:absolute;inset:0;display:none;overflow:hidden;padding:66px 27px 34px;text-align:center;align-items:center;flex-direction:column;justify-content:center;animation:pageIn .65s ease both}
+.page.active{display:flex}.page.scroll-page{justify-content:flex-start;overflow-y:auto;scrollbar-width:thin;padding-top:65px;padding-bottom:30px}
+@keyframes pageIn{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:translateX(0)}}
+.eyebrow,.small-copy,.soft-copy,.hint,.quote,.progress-note,.tap-instruction{font-style:italic;color:#8c7467}
+.eyebrow{font-size:17px;margin:0 0 8px;letter-spacing:1px}.script{font-family:"Great Vibes",cursive;color:var(--wine);font-weight:400}.hero-title{font-size:clamp(48px,13vw,68px);line-height:.98;margin:6px 0 8px}.soft-copy{font-size:19px;margin:14px 0 20px}.small-copy{font-size:17px;line-height:1.35;margin:6px 0 20px}.page-title{font-family:"Playfair Display",serif;font-size:clamp(27px,7vw,34px);font-weight:600;line-height:1.15;margin:0 0 8px}.page-title .script{font-size:1.45em;display:block;line-height:.95}.primary-btn{border:0;border-radius:28px;background:linear-gradient(110deg,#a72f40,#c94f68);color:#fff8ed;padding:15px 27px;min-width:210px;font-family:"Playfair Display",serif;font-size:18px;box-shadow:0 8px 0 #742633,0 13px 22px #a63e4a33;margin-top:18px;transition:.2s}.primary-btn:active{transform:translateY(4px);box-shadow:0 4px 0 #742633}.primary-btn span{margin-left:10px}.hidden{display:none!important}
+.gift-wrap{width:210px;height:190px;position:relative;margin:35px auto 10px;animation:giftFloat 2.8s ease-in-out infinite;cursor:pointer}.gift-box{position:absolute;bottom:15px;left:32px;width:146px;height:110px;background:linear-gradient(90deg,#c44d65,#e68a91);border:3px solid #f8c5ad;border-radius:9px;box-shadow:0 12px 20px #9c536044}.gift-box:before{content:"";position:absolute;left:58px;top:0;width:25px;height:100%;background:#f8d9a5}.gift-lid{position:absolute;z-index:2;left:20px;top:48px;width:170px;height:30px;border-radius:7px;background:#d96c7d;border:3px solid #f8d3ad;transform:rotate(-4deg)}.gift-bow{position:absolute;z-index:3;top:8px;left:75px;font-size:54px;filter:drop-shadow(0 4px 2px #855)}.gift-tag{position:absolute;z-index:4;top:0;right:-3px;background:#fff4df;padding:7px 12px;border-radius:12px;transform:rotate(8deg);font-size:14px;color:var(--wine);box-shadow:0 3px 8px #7654}.gift-spark{position:absolute;color:#c79d45;font-size:28px;animation:twinkle 1.4s infinite alternate}.spark-a{left:0;top:70px}.spark-b{right:0;bottom:0}@keyframes giftFloat{50%{transform:translateY(-10px) rotate(2deg)}}@keyframes twinkle{to{opacity:.2;transform:scale(.7)}}
+.photo-frame{width:min(235px,72%);height:230px;padding:11px 11px 28px;background:#fffdf7;border-radius:7px;box-shadow:0 12px 22px #754b3a33;position:relative;transform:rotate(-3deg);margin:10px auto 20px}.photo-frame img{width:100%;height:100%;object-fit:cover;background:#f0d6c5}.tape{position:absolute;top:-11px;left:35%;width:75px;height:25px;background:#e99aa9aa;transform:rotate(-6deg)}.frame-bow{position:absolute;bottom:1px;left:-12px;font-size:28px}.floating{animation:frameFloat 4s ease-in-out infinite alternate}@keyframes frameFloat{to{transform:translateY(-7px) rotate(2deg)}}
+#page-code h2{font-family:"Playfair Display",serif;font-size:27px;margin:0}.hint{margin:7px 0;font-size:15px}.code-dots{display:flex;gap:14px;margin:12px 0 16px}.code-dots b{width:14px;height:14px;border:1.5px solid #d8b77a;border-radius:50%}.code-dots b.filled{background:var(--wine);border-color:var(--wine)}.keypad{width:260px;padding:12px;background:#f4d9d8c9;border-radius:25px;display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.keypad button{width:51px;height:51px;border:1px solid #d4b76f;border-radius:50%;background:#fff9e9;color:var(--wine);font:700 20px "Playfair Display";box-shadow:0 3px 5px #8b664533;justify-self:center}.keypad button[data-delete]{background:var(--rose);color:white;border-color:var(--rose)}.feedback{height:18px;color:var(--wine);margin:6px}
+.tiny-heart{color:#b34b54;margin:0 0 8px}.birthday-heading{font:600 36px "Playfair Display";line-height:1.15;margin:0 0 8px}.birthday-heading .script{font-size:1.65em}.birthday-heading strong{color:var(--wine)}.birthday-photo{width:78%;height:250px;margin:10px auto 17px}.photo-heart{position:absolute;right:-12px;bottom:15px;font-size:31px}.quote{font-size:18px;line-height:1.45;margin:0 0 7px}
+.big-icon{font-size:95px;margin:20px 0;animation:bob 2s infinite ease-in-out}@keyframes bob{50%{transform:translateY(-12px) rotate(5deg)}}.wish-moon{font-size:100px;color:#d4ad59;text-shadow:0 0 25px #e6c979;margin-bottom:20px}.wish-title{font-size:53px;line-height:1.1}
+.balloon-area{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;max-width:310px;margin:18px auto 10px;justify-items:center}.balloon{border:0;width:78px;height:96px;border-radius:50% 50% 45% 45%;color:#fff;font-size:22px;position:relative;box-shadow:inset -8px -8px 0 #00000010,0 8px 14px #8a4c4c22;animation:balloonBob 2s ease-in-out infinite alternate}.balloon:after{content:"";position:absolute;bottom:-18px;left:50%;height:20px;border-left:1px solid #b18c80}.pink{background:#ed91ad}.peach{background:#f5b49b}.rose{background:#c65a79}.lilac{background:#c7a7d7}.gold{background:#e8c46d}@keyframes balloonBob{to{transform:translateY(-9px) rotate(4deg)}}.balloon.popped{animation:pop .3s forwards}@keyframes pop{to{transform:scale(1.7);opacity:0}}.revealed-message{font-family:"Great Vibes";font-size:38px;color:var(--wine);margin:12px 0}.progress-note{font-size:16px;margin:10px}
+.cake-scene{position:relative;width:290px;height:260px;margin:28px auto 8px}.cake{position:absolute;bottom:35px;left:22px;width:246px;height:115px;border-radius:20px 20px 35px 35px;background:linear-gradient(90deg,#eab1a8,#ffd6c8 50%,#e7a39f);box-shadow:inset 0 -13px #d98585,0 12px 20px #8d4b3733;border:2px solid #f6c7a4}.icing{position:absolute;top:-14px;left:-3px;width:248px;height:40px;background:#f58ba7;border-radius:50% 50% 15px 15px;box-shadow:0 7px #df738c}.icing:after{content:"";position:absolute;right:25px;top:18px;width:18px;height:32px;background:#f58ba7;border-radius:0 0 12px 12px;box-shadow:-58px 2px #f58ba7,-115px -2px #f58ba7}.cake-label{position:absolute;top:30px;left:62px;width:120px;background:#fff0d2;border:2px solid #d5b66f;border-radius:45%;padding:10px 3px;font-size:13px;line-height:1.05}.cake-label em{font:26px "Great Vibes";color:var(--wine)}.cake-plate{position:absolute;bottom:22px;left:5px;width:280px;height:27px;border-radius:50%;background:linear-gradient(#f3d68e,#c89d50);box-shadow:0 5px 5px #815b3b55}.cake-candles{position:absolute;z-index:2;top:0;left:38px;width:215px;display:flex;justify-content:space-between}.candle{border:0;background:none;font-size:30px;padding:0;filter:drop-shadow(0 0 7px #ffc64b)}.candle.blown{filter:grayscale(1);opacity:.55;transform:translateY(-5px)}.tap-instruction{font-size:16px;margin:8px 0}.wish-granted{font:40px "Great Vibes";color:var(--wine);margin:3px}.cut-area{width:100%;margin-top:4px}.cut-line{width:75%;height:7px;border-radius:10px;background:#d6b77a;margin:6px auto}.knife{font-size:35px;touch-action:none;user-select:none;display:inline-block;cursor:grab;position:relative;left:-90px;transition:left .2s}.cake-slice{font-size:130px;margin:28px 0;filter:drop-shadow(0 12px 8px #805a3b33)}
+.memory-count{padding:7px 18px;border-radius:20px;background:#fffaf0;border:1px solid #ead8b5;margin:10px 0 15px;color:var(--wine)}.scrapbook{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-bottom:15px}.memory-card{background:#fffdf7;padding:8px 8px 19px;box-shadow:0 5px 12px #6d47301e;border:1px solid #ead9bf}.memory-card:nth-child(3n){transform:rotate(2deg)}.memory-card:nth-child(odd){transform:rotate(-2deg)}.memory-card img{width:100%;height:125px;object-fit:cover;background:#efd9cd}.memory-card span{display:block;font-style:italic;font-size:15px;margin-top:6px}.memory-card:nth-child(4n+1) img{height:155px}
+.envelope-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px;width:100%;margin:24px 0 12px}.envelope{height:105px;border:1px solid #e6d2a8;border-radius:9px;background:linear-gradient(145deg,#fff4df,#f4dfc7);box-shadow:0 6px 12px #77523a22;position:relative;overflow:hidden;font-size:35px;transition:.3s}.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#e8d1b5 50%,transparent 52%),linear-gradient(35deg,transparent 49%,#e8d1b5 50%,transparent 52%)}.envelope span{position:relative;z-index:1}.envelope i{position:absolute;z-index:2;bottom:9px;left:calc(50% - 11px);color:#c24d60;font-style:normal}.envelope.read{opacity:.55;transform:scale(.95)}
+.camera{position:relative;border:0;background:linear-gradient(#f8dfc4,#b97954);border-radius:25px;width:250px;height:160px;margin:26px 0 20px;box-shadow:inset 0 -12px #75452f,0 14px 22px #75452f33}.camera span{font-size:92px;filter:drop-shadow(0 4px 2px #805b4b)}.camera b{position:absolute;right:-12px;top:-13px;background:#fff7e9;border-radius:20px;padding:8px 12px;color:var(--wine);font-size:14px}.camera-memory img{width:220px;height:135px;object-fit:cover;border:8px solid white;box-shadow:0 5px 12px #6d473033}.camera-memory p{font-style:italic;margin:6px}
+.quiz-dots{display:flex;gap:8px;margin:8px}.quiz-dots i{width:11px;height:11px;background:#e6d7b6;border-radius:20px}.quiz-dots i.current{width:27px;background:var(--wine)}.quiz-card{width:100%;background:#fffdf3;border:1px solid #e4d4b2;border-radius:25px;padding:28px 18px 20px;box-shadow:0 10px 20px #815b3b17;position:relative;margin-top:12px}.question-number{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--wine);color:#fff;border-radius:20px;padding:7px 18px;white-space:nowrap}.quiz-card h2{font:600 21px "Playfair Display";margin:10px 0 20px}.answers{display:grid;gap:10px}.answer{background:#fff;border:1px solid #e2d7bf;border-radius:15px;padding:13px;text-align:left;color:#604b3e;font-size:17px}.answer.selected{border:2px solid var(--rose);background:#fff0f1}.answer b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#eee2c2;margin-right:10px;color:#fff}
+.smile-icon{font-size:100px}.game-stats{display:flex;gap:8px;margin:8px 0 13px}.game-stats span{background:#fffaf0;border:1px solid #ead8b5;border-radius:20px;padding:7px 10px;font-size:14px}.memory-game{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.game-card{aspect-ratio:1/1.08;border:1px solid #d9bd83;border-radius:12px;background:linear-gradient(145deg,#f8e7c9,#ebd1a8);box-shadow:0 3px 6px #6c482522;font-size:0;position:relative;transform-style:preserve-3d;transition:transform .35s}.game-card:before{content:"✿";font-size:35px;color:#d2b47e;text-shadow:0 2px #fff;position:absolute;inset:0;display:grid;place-items:center}.game-card.flipped,.game-card.matched{background:#fffaf0;font-size:30px;transform:rotateY(180deg)}.game-card.flipped:before,.game-card.matched:before{content:""}.game-card.matched{border:2px solid #d3ae68}.game-actions{display:flex;gap:12px;margin:13px}.secondary-btn{border:1px solid #d9bd83;border-radius:20px;background:#fffaf0;padding:9px 17px;color:var(--wine)}.how-to{width:100%;text-align:left;background:#fffaf0;border-radius:18px;padding:14px 17px;margin:7px 0}.how-to p{margin:4px 0;font-size:15px}.scratch-wrap{position:relative;width:100%;max-width:330px;aspect-ratio:5/3;margin:26px 0 8px;border:8px solid #fff8e8;border-radius:17px;overflow:hidden;box-shadow:0 8px 20px #79533a33}.scratch-reward{position:absolute;inset:0;background:#fff0d6;display:flex;flex-direction:column;align-items:center;justify-content:center}.scratch-reward img{width:100%;height:68%;object-fit:cover}.scratch-reward h2{font:20px "Playfair Display";color:var(--wine);margin:5px}.scratch-wrap canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.heart-button{border:0;background:radial-gradient(circle at 35% 25%,#ff9eb0,#c22f53 70%);color:#fff;font-size:95px;width:170px;height:170px;border-radius:50%;text-shadow:0 7px 10px #6f152d55;box-shadow:0 0 0 12px #f7d9d5,0 0 40px #cf637a77;animation:heartBeat 1.1s infinite;line-height:1}.heart-button.fly{animation:heartFly 1.2s forwards}@keyframes heartBeat{50%{transform:scale(1.08)}}@keyframes heartFly{to{transform:translateY(-450px) scale(.2);opacity:0}}.final-message h1{font:600 34px "Playfair Display";color:var(--ink)}.final-message h1 .script{display:block;font-size:1.7em}.final-note{background:#fff9ed;border:1px solid #e7d2ae;border-radius:20px;padding:22px 17px;font-size:20px;line-height:1.45;box-shadow:0 8px 20px #744a301c}.final-note strong{color:var(--wine)}.endline{font-style:italic;color:#98786c}
+.modal{position:absolute;z-index:20;inset:0;background:#3d272b77;display:grid;place-items:center;padding:25px}.modal-card{position:relative;background:#fff7e9;border-radius:25px;padding:35px 24px 25px;text-align:center;box-shadow:0 15px 45px #3d272b55;max-width:340px}.modal-close{position:absolute;right:13px;top:7px;border:0;background:none;font-size:30px;color:var(--wine)}.modal-heart{font-size:35px;color:var(--wine)}.modal-card .script{font-size:34px;margin:8px}.modal-card p:not(.script){font-size:20px;line-height:1.4}
+.falling-leaves{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}.leaf{position:absolute;top:-35px;color:#d58a9a;opacity:.55;animation:fall linear infinite}.leaf:nth-child(3n){color:#e6b5a0}.leaf:nth-child(4n){color:#b9a88a}@keyframes fall{to{transform:translateY(110vh) rotate(500deg);opacity:.1}}
+@media(max-height:700px){.page{padding-top:48px;padding-bottom:18px}.photo-frame{height:175px;width:190px}.birthday-photo{height:185px}.keypad{width:230px;gap:5px;padding:8px}.keypad button{width:44px;height:44px}.cake-scene{transform:scale(.83);margin:-2px auto}.page-title{font-size:27px}.primary-btn{margin-top:10px;padding:12px 22px}}
+@media(min-width:600px){.app-shell{height:min(900px,94vh)}}
+
+/* Reference-led refinements: soft editorial birthday stationery, not toy-like 3D art. */
+.app-shell:before,.app-shell:after{content:"";width:82px;height:82px;letter-spacing:0;background:radial-gradient(ellipse at 25% 30%,#d98f91 0 5%,transparent 6%),radial-gradient(ellipse at 42% 18%,#e7b3a5 0 7%,transparent 8%),radial-gradient(ellipse at 60% 33%,#d8a0a0 0 6%,transparent 7%),linear-gradient(135deg,transparent 45%,#87936b 46% 48%,transparent 49%);border-radius:50%;opacity:.42}
+.app-shell:before{top:4px;left:4px}.app-shell:after{bottom:4px;right:4px;transform:rotate(180deg)}
+.gift-bow{width:58px;height:35px;left:76px;top:12px;font-size:0;filter:none}
+.gift-bow:before,.gift-bow:after{content:"";position:absolute;width:25px;height:20px;border:5px solid #f4d7a4;border-radius:80% 80% 15% 80%;background:#c75a70}
+.gift-bow:before{left:2px;transform:rotate(28deg)}.gift-bow:after{right:2px;transform:scaleX(-1) rotate(28deg)}
+.gift-bow i{position:absolute;z-index:2;left:23px;top:11px;width:14px;height:14px;border-radius:50%;background:#f5d99d}
+.gift-bow b{display:none}
+.balloon-area{display:grid;grid-template-columns:repeat(2, minmax(100px,1fr));gap:54px 48px;width:100%;max-width:280px;margin:40px auto 24px;justify-items:center;align-items:center}
+.balloon{width:76px;height:96px;border:1px solid #e6a6a5;border-radius:50% 50% 47% 47%;position:relative;overflow:visible;color:transparent;font-size:0;box-shadow:inset -9px -5px 12px #9e52601b,inset 8px 5px 13px #fff9,0 8px 14px #a56b5320;animation:balloonBob 2.8s ease-in-out infinite alternate}
+.balloon:nth-child(2){animation-delay:.4s}.balloon:nth-child(3){animation-delay:.8s}.balloon:nth-child(4){animation-delay:1.1s}
+.balloon.pink{background:radial-gradient(ellipse at 33% 24%,#fff5f0 0 5%,transparent 19%),linear-gradient(115deg,#f7b3bd,#e9879d 70%,#d8758b)}
+.balloon.gold{background:radial-gradient(ellipse at 33% 24%,#fff8e9 0 5%,transparent 19%),linear-gradient(115deg,#ffdda0,#f0b45e 70%,#d99543);border-color:#e7b66f}
+.balloon.peach{background:radial-gradient(ellipse at 33% 24%,#fff5ec 0 5%,transparent 19%),linear-gradient(115deg,#ffd0b6,#f39a78 70%,#df805f);border-color:#eaa58d}
+.balloon.rose{background:radial-gradient(ellipse at 33% 24%,#fff2f1 0 5%,transparent 19%),linear-gradient(115deg,#f5b7c3,#df879c 70%,#ca6f85)}
+.balloon-shine{position:absolute;left:17px;top:13px;width:11px;height:24px;border-radius:50%;background:#fff9;filter:blur(2px);transform:rotate(17deg)}
+.balloon-knot{position:absolute;bottom:-7px;left:calc(50% - 5px);width:10px;height:9px;background:inherit;clip-path:polygon(0 0,100% 0,50% 100%)}
+.balloon:after{content:"";position:absolute;top:calc(100% + 2px);left:50%;width:10px;height:72px;border-left:1.5px solid #d79a9a;border-radius:50%;transform:rotate(5deg)}
+.balloon:nth-child(2):after{border-color:#d7b06e}.balloon.popped{animation:balloonBurst .32s ease forwards;pointer-events:none}
+@keyframes balloonBurst{to{transform:scale(.15);opacity:0;filter:blur(5px)}}
+.balloon-message{max-width:290px;min-height:35px;margin:0 auto 6px;padding:8px 15px;color:var(--wine);font:italic 19px "Cormorant Garamond",serif;background:#fff8ebd9;border:1px solid #ead5ad;border-radius:20px;box-shadow:0 4px 12px #7d55401a}
+.message-pop{animation:messageIn .35s ease both}@keyframes messageIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.cake-scene{width:310px;height:310px;margin:12px auto 0}
+.cake{bottom:55px;left:24px;width:262px;height:132px;border-radius:22px 22px 36px 36px;background:linear-gradient(90deg,#e7a79f 0%,#ffe0c9 48%,#e7a19a 100%);box-shadow:inset 0 -17px #d98585, inset 0 4px 10px #fff9,0 12px 20px #8d4b3733;border:2px solid #f6c7a4}
+.icing{top:-17px;left:-3px;width:264px;height:43px;background:linear-gradient(#ffd0d4,#f28fa6);border-radius:50% 50% 14px 14px;box-shadow:0 7px #df738c}
+.icing:after{right:26px;top:18px;width:19px;height:35px;background:#f58ba7;box-shadow:-58px 1px #f58ba7,-115px -2px #f58ba7,-174px 2px #f58ba7}
+.cake-label{top:37px;left:67px;width:126px;padding:10px 3px;background:#fff3d9;border:2px solid #d5b66f;border-radius:48%;box-shadow:0 2px 5px #815b3b22}
+.cake-flower{position:absolute;color:#c95b72;text-shadow:0 1px #ffe2c2;font-size:28px}.flower-one{left:16px;top:54px}.flower-two{right:17px;top:57px}
+.cake-pearl{position:absolute;width:9px;height:9px;border-radius:50%;background:#f6d58d;box-shadow:0 1px 2px #815b3b55}.pearl-one{left:45px;top:105px}.pearl-two{right:48px;top:105px}
+.cake-candles{top:8px;left:43px;width:218px}
+.candle{width:17px;height:61px;position:relative;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff4df 0 6px,#d86e78 6px 11px);border:1px solid #d8a6a0;box-shadow:0 2px 3px #815b3b33;padding:0;filter:none}
+.flame{position:absolute;left:3px;top:-18px;width:10px;height:16px;background:radial-gradient(ellipse at 50% 70%,#fff7bb 0 25%,#ffc45d 48%,#ed8b3b 72%,transparent 74%);border-radius:60% 40% 60% 40%;transform:rotate(8deg);animation:flameFlicker .7s ease-in-out infinite alternate}
+@keyframes flameFlicker{to{transform:rotate(-8deg) scale(.88)}}.candle.blown{background:repeating-linear-gradient(135deg,#eee0cf 0 6px,#c9a7a0 6px 11px);opacity:.7;transform:none}
+.cake-plate{bottom:43px;left:5px;width:300px;height:29px}
+.knife-track{position:absolute;z-index:6;left:22px;right:22px;bottom:18px;height:42px;display:flex;align-items:center;justify-content:flex-start;touch-action:none}
+.knife-track .cut-line{position:absolute;left:0;right:0;top:18px;width:auto;height:4px;margin:0;background:#d6b77a;box-shadow:0 1px 2px #fff8}
+.knife{position:absolute;left:0;top:0;width:43px;height:39px;border:0;border-radius:20px;background:#fff8e9;color:#8e3c43;font-size:25px;box-shadow:0 3px 8px #69453833;touch-action:none;cursor:grab;z-index:2}
+.knife:active{cursor:grabbing}.knife-finish{background:#b64b5b;color:#fff}
+.cut-area{margin-top:-2px}.cut-area .small-copy{margin:4px 0;font-size:15px}
+.cake-cut{animation:cutCake .75s ease both}@keyframes cutCake{50%{transform:rotate(-2deg) translateX(-4px)}100%{transform:rotate(0) translateX(0)}}
+.scrapbook{columns:2;display:block;column-gap:14px;width:100%;margin:0 0 16px}
+.memory-card{display:inline-block;width:100%;margin:0 0 14px;break-inside:avoid;padding:8px 8px 17px;background:#fffdf7;border:1px solid #ead9bf;box-shadow:0 5px 12px #6d47301e}
+.memory-card img{display:block;width:100%;height:auto;min-height:92px;object-fit:cover;background:linear-gradient(135deg,#f4d9d0,#fff0df)}
+.memory-1 img,.memory-8 img,.memory-14 img{aspect-ratio:3/4}.memory-2 img,.memory-7 img,.memory-12 img{aspect-ratio:4/3}.memory-3 img,.memory-10 img{aspect-ratio:1/1}.memory-4 img,.memory-11 img{aspect-ratio:5/3}.memory-5 img,.memory-9 img,.memory-15 img{aspect-ratio:2/3}.memory-6 img,.memory-13 img{aspect-ratio:7/5}
+.memory-2{transform:rotate(2deg)}.memory-3{transform:rotate(-2deg)}.memory-5{transform:rotate(1.5deg)}.memory-8{transform:rotate(-1.5deg)}.memory-11{transform:rotate(2deg)}.memory-14{transform:rotate(-2deg)}
+.memory-card img.photo-missing{visibility:hidden;height:120px}.memory-card:has(img.photo-missing){background:linear-gradient(135deg,#f8e5dc,#fff8ed)}
+.camera{width:250px;height:155px;border:2px solid #c99c6e;border-radius:19px;background:linear-gradient(180deg,#f9e2bd 0 43%,#a66c4b 44% 100%);box-shadow:inset 0 -7px #805036,0 12px 22px #75452f33;position:relative;margin:25px 0 20px}
+.camera:before{content:"MEMORIES";position:absolute;left:17px;top:48px;padding:3px 7px;background:#d7b58b;color:#80543c;font:8px Arial;letter-spacing:1px;border-radius:2px}
+.camera-top{position:absolute;left:25px;top:-12px;width:43px;height:16px;border-radius:5px 5px 0 0;background:linear-gradient(#b98156,#f3d3a5);box-shadow:70px 0 #d6b58d,145px 0 #c18a5f}
+.camera-lens{position:absolute;left:88px;top:32px;width:75px;height:75px;border-radius:50%;border:8px solid #dfc59b;background:radial-gradient(circle at 38% 35%,#8ca1a0 0 5%,#1d2529 12% 35%,#65747a 37% 42%,#17191b 48% 100%);box-shadow:0 0 0 5px #f4dfbd,0 3px 7px #30201c88}
+.camera-flash{position:absolute;right:19px;top:24px;width:24px;height:24px;border-radius:5px;background:linear-gradient(135deg,#f4f2df,#38454b);border:3px solid #805b43}
+.camera b{right:-12px;top:-14px;background:#fff7e9;border:1px solid #ead6b6}
+@media(max-width:380px){.balloon-area{gap:42px 34px}.cake-scene{transform:scale(.91);margin:-4px auto}.scrapbook{column-gap:10px}}
+
+.knife{font-size:0;background:transparent;box-shadow:none;border-radius:0;width:50px;height:38px}.knife-blade{position:absolute;left:2px;top:8px;width:31px;height:11px;background:linear-gradient(#fff,#c8cdd0);clip-path:polygon(0 0,100% 0,76% 100%,0 100%);border:1px solid #9ca4a7}.knife-handle{position:absolute;right:1px;top:8px;width:18px;height:12px;border-radius:3px 7px 7px 3px;background:linear-gradient(#a94d50,#6f2935);box-shadow:inset 0 1px #f1b3a7}
+.knife-finish{background:transparent}
+/* The draggable knife sits over the cake surface, not underneath the plate. */
+.knife-track{bottom:100px;left:34px;right:34px}
+
+/* Mobile-first viewport fix: keep the experience inside the actual phone screen. */
+html, body { width:100%; height:100%; min-height:0; }
+body { min-height:100dvh; overflow:hidden; }
+.app-shell {
+  width:min(100vw, 420px);
+  height:100dvh;
+  min-height:0;
+  max-height:100dvh;
+  border:0;
+  border-radius:0;
+  box-shadow:none;
+}
+.page { padding:clamp(48px, 7dvh, 66px) clamp(16px, 5vw, 27px) clamp(18px, 4dvh, 34px); }
+.page.scroll-page { padding-top:clamp(48px, 7dvh, 65px); padding-bottom:24px; }
+@media (min-width:600px) {
+  body { min-height:100dvh; }
+  .app-shell {
+    width:min(390px, 92vw);
+    height:min(844px, 92dvh);
+    min-height:0;
+    border:7px solid #302b2c;
+    border-radius:38px;
+    box-shadow:0 22px 55px #5e393744,inset 0 0 0 2px #fff8;
+  }
+}
+@media (max-width:390px) {
+  .page { padding-left:16px; padding-right:16px; }
+  .hero-title { font-size:clamp(39px, 12vw, 54px); }
+  .birthday-heading { font-size:31px; }
+  .birthday-photo { height:min(210px, 25dvh); }
+  .photo-frame { height:min(190px, 24dvh); }
+  .keypad { width:min(250px, 82vw); gap:6px; }
+  .keypad button { width:46px; height:46px; }
+  .cake-scene { transform:scale(.84); transform-origin:top center; margin:0 auto -38px; }
+  .balloon-area { max-width:270px; column-gap:22px; row-gap:26px; }
+  .balloon { width:68px; height:84px; }
+  .primary-btn { max-width:100%; min-width:190px; }
+}
+@media (max-height:700px) {
+  .page { padding-top:42px; padding-bottom:14px; }
+  .hero-title { font-size:44px; }
+  .gift-wrap { transform:scale(.82); margin:8px auto -8px; }
+  .soft-copy { margin:7px 0 10px; font-size:16px; }
+  .small-copy { margin:4px 0 10px; font-size:15px; }
+  .birthday-photo { height:150px; }
+  .photo-frame { height:155px; width:180px; }
+  .cake-scene { transform:scale(.72); transform-origin:top center; margin:0 auto -70px; }
+  .big-icon { font-size:70px; margin:8px 0; }
+  .wish-moon { font-size:76px; margin-bottom:8px; }
+  .primary-btn { margin-top:8px; padding:11px 20px; }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fce8df">
+  <title>Something Special for Khushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="falling-leaves" aria-hidden="true"></div>
+  <main class="app-shell">
+    <div class="top-ornament"><span>♥</span></div>
+    <div class="music-control"><button id="musicToggle" aria-label="Toggle music">♫</button></div>
+
+    <!-- 1. Welcome -->
+    <section class="page active" id="page-welcome">
+      <p class="eyebrow">A little something, made with love</p>
+      <h1 class="script hero-title">Something<br>Special for You</h1>
+      <div class="gift-wrap" id="giftBox" role="button" tabindex="0" aria-label="Open birthday gift">
+        <span class="gift-tag">Happy Birthday</span>
+        <div class="gift-lid"></div><div class="gift-box"><i></i></div>
+        <div class="gift-bow" aria-hidden="true"><i></i><b></b></div>
+        <span class="gift-spark spark-a">✦</span><span class="gift-spark spark-b">✧</span>
+      </div>
+      <p class="soft-copy">A tiny surprise is waiting just for you...</p>
+      <button class="primary-btn" data-next="code">Let's Begin <span>→</span></button>
+    </section>
+
+    <!-- 2. Secret code -->
+    <section class="page" id="page-code">
+      <p class="eyebrow">A little secret between us</p>
+      <div class="photo-frame floating">
+        <img src="images/khushi-portrait.jpg" alt="Khushi's photo" onerror="this.src='https://placehold.co/600x700/f4d9ca/8d3d46?text=Add+Khushi%27s+Photo'">
+        <span class="tape"></span><span class="frame-bow">🎀</span>
+      </div>
+      <h2>Enter Your <span class="script">Secret Code</span></h2>
+      <p class="hint">Hint: Try 1234</p>
+      <div class="code-dots" id="codeDots"><b></b><b></b><b></b><b></b></div>
+      <div class="keypad" id="keypad">
+        <button data-digit="1">1</button><button data-digit="2">2</button><button data-digit="3">3</button>
+        <button data-digit="4">4</button><button data-digit="5">5</button><button data-digit="6">6</button>
+        <button data-digit="7">7</button><button data-digit="8">8</button><button data-digit="9">9</button>
+        <span></span><button data-digit="0">0</button><button data-delete="true">⌫</button>
+      </div>
+      <p class="feedback" id="codeFeedback" aria-live="polite"></p>
+    </section>
+
+    <!-- 3. Birthday greeting -->
+    <section class="page" id="page-birthday">
+      <p class="tiny-heart">— ♥ —</p>
+      <h1 class="birthday-heading">Happy <span class="script">Birthday,</span><br><strong>Khushi</strong></h1>
+      <div class="photo-frame birthday-photo floating">
+        <img src="images/khushi-portrait.jpg" alt="A birthday memory with Khushi" onerror="this.src='https://placehold.co/600x700/f4d9ca/8d3d46?text=Khushi'">
+        <span class="tape"></span><span class="photo-heart">💛</span>
+      </div>
+      <p class="quote">Today is all about you and your happiness.<br>May your day be filled with love, laughter,<br>and beautiful little moments.</p>
+      <button class="primary-btn" data-next="celebrate">Continue <span>→</span></button>
+    </section>
+
+    <!-- 4. Begin celebration -->
+    <section class="page" id="page-celebrate">
+      <p class="eyebrow">The best part starts now</p>
+      <div class="big-icon">🎉</div>
+      <h1 class="script">Tap to Begin<br>the Celebration</h1>
+      <p class="soft-copy">Your birthday magic is just getting started.</p>
+      <button class="primary-btn" data-next="balloons">Start <span>→</span></button>
+    </section>
+
+    <!-- 5. Balloons -->
+    <section class="page" id="page-balloons">
+      <h1 class="page-title">Pop the <span class="script">Balloons</span></h1>
+      <p class="small-copy">Pop all the balloons to reveal a special message for Khushi.</p>
+      <div class="balloon-area" id="balloonArea">
+        <button class="balloon pink" data-message="Your smile makes ordinary moments beautiful." aria-label="Pop pink balloon"><span class="balloon-shine"></span><i class="balloon-knot"></i></button>
+        <button class="balloon gold" data-message="You deserve every little happiness in the world." aria-label="Pop golden balloon"><span class="balloon-shine"></span><i class="balloon-knot"></i></button>
+        <button class="balloon peach" data-message="Never stop being the wonderful person you are." aria-label="Pop peach balloon"><span class="balloon-shine"></span><i class="balloon-knot"></i></button>
+        <button class="balloon rose" data-message="You are so special, Khushi. Happy Birthday!" aria-label="Pop rose balloon"><span class="balloon-shine"></span><i class="balloon-knot"></i></button>
+      </div>
+      <p class="balloon-message hidden" id="balloonMessage" aria-live="polite"></p>
+      <p class="progress-note" id="balloonProgress">4 balloons left</p>
+      <button class="primary-btn hidden" id="balloonContinue" data-next="wish">Continue <span>→</span></button>
+    </section>
+
+    <!-- 6. Make a wish -->
+    <section class="page" id="page-wish">
+      <div class="wish-moon">☾</div>
+      <h1 class="script wish-title">Close Your Eyes<br>Make a Wish</h1>
+      <p class="soft-copy">Take a little moment for your biggest dream.</p>
+      <button class="primary-btn" data-next="cake">I'm Ready <span>→</span></button>
+    </section>
+
+    <!-- 7. Cake and candles -->
+    <section class="page" id="page-cake">
+      <h1 class="page-title">It's Your <span class="script">Surprise!</span></h1>
+      <p class="small-copy">Blow the candles, Khushi, and see what's inside 🎁</p>
+      <div class="cake-scene">
+        <div class="cake-candles" id="candles">
+          <button class="candle lit" aria-label="Blow candle 1"><i class="flame"></i></button>
+          <button class="candle lit" aria-label="Blow candle 2"><i class="flame"></i></button>
+          <button class="candle lit" aria-label="Blow candle 3"><i class="flame"></i></button>
+          <button class="candle lit" aria-label="Blow candle 4"><i class="flame"></i></button>
+          <button class="candle lit" aria-label="Blow candle 5"><i class="flame"></i></button>
+        </div>
+        <div class="cake">
+          <div class="icing"></div><div class="cake-label">Something<br><em>Special</em><br>For You ♥</div>
+          <span class="cake-flower flower-one">✿</span><span class="cake-flower flower-two">✿</span><span class="cake-pearl pearl-one"></span><span class="cake-pearl pearl-two"></span>
+        </div>
+        <div class="cake-plate"></div>
+        <div class="knife-track" id="knifeTrack"><span class="cut-line"></span><button class="knife" id="knife" aria-label="Drag knife across cake"><span class="knife-blade"></span><span class="knife-handle"></span></button></div>
+      </div>
+      <p class="tap-instruction" id="candleCount">Tap anywhere to blow the candles · 5 of 5 left</p>
+      <h2 class="wish-granted hidden" id="wishGranted">Wish Granted ✨</h2>
+      <div class="cut-area hidden" id="cutArea">
+        <p class="small-copy">Drag the knife along the line to cut the cake</p>
+      </div>
+    </section>
+
+    <!-- 8. Cake slice -->
+    <section class="page" id="page-slice">
+      <h1 class="page-title">A Slice Just for <span class="script">Khushi</span></h1>
+      <div class="cake-slice">🍰</div>
+      <p class="small-copy">Sweetness first... the rest of the surprise is right behind it.</p>
+      <button class="primary-btn" data-next="memories">Continue <span>→</span></button>
+    </section>
+
+    <!-- 9. Scrapbook -->
+    <section class="page scroll-page" id="page-memories">
+      <h1 class="page-title">Our Beautiful <span class="script">Memories</span></h1>
+      <p class="small-copy">A little scrapbook of moments with Khushi</p>
+      <div class="memory-count"> <span id="memoryCount">0</span> of 15 memories</div>
+      <div class="scrapbook" id="scrapbook"></div>
+      <button class="primary-btn" data-next="letters">Continue <span>→</span></button>
+    </section>
+
+    <!-- 10. Letters -->
+    <section class="page" id="page-letters">
+      <h1 class="page-title">A Little Letter <span class="script">For You</span></h1>
+      <p class="small-copy">Pick an envelope to see what's inside... 💌</p>
+      <div class="envelope-grid" id="envelopes">
+        <button class="envelope" data-letter="0"><span>💗</span><i>♥</i></button>
+        <button class="envelope" data-letter="1"><span>💗</span><i>♥</i></button>
+        <button class="envelope" data-letter="2"><span>💗</span><i>♥</i></button>
+        <button class="envelope" data-letter="3"><span>💗</span><i>♥</i></button>
+      </div>
+      <p class="progress-note" id="letterProgress">0 of 4 letters read</p>
+      <button class="primary-btn hidden" id="letterContinue" data-next="camera">Continue <span>→</span></button>
+    </section>
+
+    <!-- 11. Camera -->
+    <section class="page" id="page-camera">
+      <h1 class="page-title">Capture a Moment <span class="script">Just for You</span></h1>
+      <p class="small-copy">Tap the camera to reveal a special memory 💕</p>
+      <button class="camera" id="cameraButton" aria-label="Reveal a special memory"><span class="camera-top"></span><span class="camera-lens"></span><span class="camera-flash"></span><b>Tap me! ♥</b></button>
+      <div class="camera-memory hidden" id="cameraMemory">
+        <img src="images/camera-memory.jpg" alt="A special memory" onerror="this.src='https://placehold.co/600x400/f4d9ca/8d3d46?text=Your+Special+Memory'">
+        <p>A moment worth keeping forever ✨</p>
+      </div>
+      <button class="primary-btn hidden" id="cameraContinue" data-next="quiz">Continue <span>→</span></button>
+    </section>
+
+    <!-- 12. Quiz -->
+    <section class="page" id="page-quiz">
+      <h1 class="page-title">How Well Do You <span class="script">Know Me?</span></h1>
+      <p class="small-copy">No pressure, Khushi... okay, maybe a little 😉</p>
+      <div class="quiz-dots" id="quizDots"><i class="current"></i><i></i><i></i></div>
+      <div class="quiz-card">
+        <span class="question-number" id="questionNumber">Question 1 of 3</span>
+        <h2 id="questionText">Where did we first meet?</h2>
+        <div class="answers" id="answers"></div>
+      </div>
+      <button class="primary-btn hidden" id="quizContinue" data-next="smile">Continue <span>→</span></button>
+    </section>
+
+    <!-- 13. Smile -->
+    <section class="page" id="page-smile">
+      <div class="big-icon smile-icon">😊</div>
+      <h1 class="script">Out of all the smiles,<br>yours is my favourite.</h1>
+      <p class="soft-copy">Keep that beautiful smile shining, Khushi.</p>
+      <button class="primary-btn" data-next="match">Continue <span>→</span></button>
+    </section>
+
+    <!-- 14. Matching game -->
+    <section class="page scroll-page" id="page-match">
+      <p class="small-copy">Some memories are sweet, birthdays make them special.</p>
+      <h1 class="page-title">Flip and <span class="script">Match</span></h1>
+      <p class="small-copy" id="matchStatus">Find all 6 matching pairs to continue.</p>
+      <div class="game-stats"><span>⏱ <b id="gameTime">0:00</b></span><span>🔄 <b id="moves">0</b> moves</span><span>💡 <b id="hints">3</b> hints</span></div>
+      <div class="memory-game" id="memoryGame"></div>
+      <div class="game-actions"><button class="secondary-btn" id="hintButton">💡 Hint</button><button class="secondary-btn" id="restartGame">↻ Restart</button></div>
+      <div class="how-to"><b>How to Play</b><p>Flip two cards at a time and find matching pairs. Match all 6 pairs to unlock Continue.</p></div>
+      <button class="primary-btn hidden" id="matchContinue" data-next="prize">Continue <span>→</span></button>
+    </section>
+
+    <!-- 15. Prize intro -->
+    <section class="page" id="page-prize">
+      <div class="big-icon">🏆</div>
+      <h1 class="script">Congratulations!</h1>
+      <h2>You Won a Scratch Card</h2>
+      <p class="small-copy">A little prize for matching every pair. Open it to see what's hidden inside.</p>
+      <button class="primary-btn" data-next="scratch">Reveal My Prize <span>→</span></button>
+    </section>
+
+    <!-- 16. Scratch card -->
+    <section class="page" id="page-scratch">
+      <h1 class="page-title">It's Your <span class="script">Birthday!</span></h1>
+      <p class="small-copy">Scratch the card and see what special is waiting for you.</p>
+      <div class="scratch-wrap">
+        <div class="scratch-reward">
+          <img src="images/scratch-prize.jpg" alt="Your surprise prize" onerror="this.src='https://placehold.co/600x400/f4d9ca/8d3d46?text=A+Surprise+For+You'">
+          <h2>A day full of little joys! 💝</h2>
+        </div>
+        <canvas id="scratchCanvas" width="600" height="360" aria-label="Scratch to reveal your prize"></canvas>
+      </div>
+      <p class="progress-note" id="scratchProgress">Scratch to continue</p>
+      <button class="primary-btn hidden" id="scratchContinue" data-next="final">Continue <span>→</span></button>
+    </section>
+
+    <!-- 17. Final -->
+    <section class="page" id="page-final">
+      <button class="heart-button" id="finalHeart" aria-label="Tap the heart">♥</button>
+      <p class="small-copy">Tap the heart</p>
+      <div class="final-message hidden" id="finalMessage">
+        <h1>Happy Birthday <span class="script">Khushi!</span></h1>
+        <div class="final-note">
+          Here’s to another year of being exactly who you are.<br>
+          I love you endlessly.<br><br>
+          With love,<br><strong>Samarth</strong>
+        </div>
+        <p class="endline">Made with love, just for you ✨</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal hidden" id="letterModal" role="dialog" aria-modal="true">
+    <div class="modal-card"><button class="modal-close" id="closeModal">×</button><span class="modal-heart">♥</span><p class="script">A little note for you</p><p id="letterText"></p><button class="primary-btn" id="readLetterDone">Close <span>♥</span></button></div>
+  </div>
+  <audio id="birthdayAudio" loop preload="none"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
